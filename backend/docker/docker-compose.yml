@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  mediscan-api:
+    build:
+      context: ..
+      dockerfile: backend/docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./backend.db
+      - SECRET_KEY=supersecretchangeme
+      - ACCESS_TOKEN_EXPIRE_MINUTES=45
+      - ALLOWED_ORIGINS=http://localhost,http://localhost:8000
+    volumes:
+      - ../backend:/app
+      - ../backend/uploads:/app/uploads
+      - ../backend/results:/app/results
